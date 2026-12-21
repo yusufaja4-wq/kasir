@@ -1,0 +1,6 @@
+{
+  "name": "Warung Sosis Madura",
+  "description": "Aplikasi kasir POS bergaya Warung Madura 24 jam khusus aneka sosis siap makan, sosis bakar, sosis goreng, dan frozen lengkap dengan harga grosir, buku kasbon, dan struk thermal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

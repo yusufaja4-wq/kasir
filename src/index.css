@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F4EF;
+    color: #1C1B19;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0B0D0E;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(45, 148, 114, 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 95% 0%, rgba(212, 168, 92, 0.055), transparent 55%);
+    background-attachment: fixed;
+    color: #F4F5F3;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  html.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #0B0D0E;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #23292C;
+    border-radius: 9999px;
+    border: 2px solid #0B0D0E;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #333B3F;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 70, "WONK" 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2D9;
+  box-shadow: 0 2px 10px -4px rgba(28, 27, 25, 0.05);
+}
+
+html.dark .surface-card {
+  background: linear-gradient(180deg, #171B1D 0%, #131719 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 30px -14px rgba(0, 0, 0, 0.72);
+}
+
+/* Hide scrollbars cleanly on horizontal mobile chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thermal 58mm receipt print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-receipt-print,
+  #thermal-receipt-print * {
+    visibility: visible;
+  }
+  #thermal-receipt-print {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 58mm;
+    padding: 4mm;
+    margin: 0;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: none;
+    border: none;
+  }
+}
